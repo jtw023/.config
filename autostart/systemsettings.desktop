@@ -2,7 +2,7 @@
 Actions=kcm-lookandfeel;kcm-users;kcm-screenlocker;kcm-powerdevilprofilesconfig;kcm-kscreen;
 Categories=Qt;KDE;Settings;
 Comment=Configure the system’s behavior and appearance
-Exec=/bin/zsh -c "sleep 8 && /usr/bin/systemsettings kcm_bluetooth"
+Exec=/bin/zsh -c "sleep 13 && /usr/bin/systemsettings kcm_bluetooth"
 GenericName=System Settings
 Icon=preferences-system
 Keywords=systemsettings

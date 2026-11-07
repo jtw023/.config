@@ -1,0 +1,6 @@
+[Desktop Entry]
+Exec=/bin/zsh -c "sleep 3 && /home/jordan/github_repos/Random-Scripts/ethernet.sh"
+Icon=application-x-shellscript
+Name=ethernet.sh
+Type=Application
+X-KDE-AutostartScript=true

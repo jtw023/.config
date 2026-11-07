@@ -24,14 +24,18 @@ vim.g.mapleader = ' '
 opts.desc = 'Show Diagnostics'
 vim.keymap.set("n", "<Leader>-", ":lua vim.diagnostic.open_float()<CR>", opts)
 
-opts.desc = 'Code Companion Actions'
-vim.keymap.set({ "n", "v" }, "<Leader>aa", ":CodeCompanionActions<CR>", opts)
-opts.desc = 'Code Companion Chat Toggle'
-vim.keymap.set({ "n", "v" }, "<Leader>ac", ":CodeCompanionChat Toggle<CR>", opts)
-opts.desc = 'Code Companion Chat Add Selection'
-vim.keymap.set("v", "<Leader>av", ":CodeCompanionChat Add<CR>", opts)
-opts.desc = 'Code Companion Inline'
-vim.keymap.set("v", "<Leader>ai", ":CodeCompanion /buffer ", opts)
+opts.desc = 'Claude Code Accept Diff'
+vim.keymap.set({ "n", "v" }, "<Leader>aa", ":ClaudeCodeDiffAccept<CR>", opts)
+opts.desc = 'Claude Code Chat Toggle'
+vim.keymap.set({ "n", "v" }, "<Leader>ac", ":ClaudeCode<CR>", opts)
+opts.desc = 'Claude Code Deny Diff'
+vim.keymap.set("n", "<leader>ad", "<cmd>ClaudeCodeDiffDeny<CR>", opts)
+opts.desc = 'Add Buffer to Claude Code'
+vim.keymap.set("n", "<leader>ab", "<cmd>ClaudeCodeAdd %<cr>", opts)
+opts.desc = 'Send Selection to Claude Code'
+vim.keymap.set("v", "<leader>as", "<cmd>ClaudeCodeSend<cr>", opts)
+opts.desc = 'Exit terminal mode'
+vim.keymap.set("t", "<Leader><Esc>", "<C-\\><C-n>", opts)
 
 -- Expand 'cc' into 'CodeCompanion' in the command line
 vim.cmd([[cab cc CodeCompanion]])
@@ -156,6 +160,8 @@ vim.keymap.set('n', '<C-s>', '<C-w>J', opts) -- vertical
 -- Switch Tabs
 -- <Leader>b opens a list of all buffers
 -- 'gd' jumps to definition of any word in any file(python or lua only)
+opts.desc = 'Jumps to definition of any word'
+vim.keymap.set('n', 'gd', ':norm grt<CR>', opts) -- return to previous buffer after using 'gd'
 opts.desc = 'Return To Previous Buffer After Jump To Definition'
 vim.keymap.set('n', 'gb', ':w <BAR> :norm <C-t><CR>', opts) -- return to previous buffer after using 'gd'
 opts.desc = 'Go To Next Already Open Buffer'

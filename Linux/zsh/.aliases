@@ -42,11 +42,23 @@ alias stopexpress='expressvpnctl disconnect && expressvpnctl background disable 
 alias statsexpress='sudo systemctl status expressvpn-service'
 
 # Update System
-alias updatepackages='yay -Syu'
-alias updatemirrors='sudo reflector --verbose --protocol https --sort rate --latest 20 --download-timeout 5 --threads 5 --fastest 10 --save /etc/pacman.d/mirrorlist && sudo eos-rankmirrors'
-alias updatekeyrings='sudo pacman --needed -Sy archlinux-keyring && sudo pacman --needed -Sy endeavouros-keyring'
-alias updateinstalllist='mkdir -p ~/installed_packages && pacman -Qqe > ~/installed_packages/pkglist.txt'
-alias updatesystem='updatekeyrings && updatemirrors && updatepackages && updateinstalllist'
+updatesystem() {
+    print -P "%F{cyan}=== 1. Updating Keyrings ===%f"
+    sudo pacman --needed --noconfirm -Sy archlinux-keyring endeavouros-keyring || return 1
+
+    print -P "%F{cyan}=== 2. Refreshing and Ranking Mirrors ===%f"
+    sudo reflector --verbose --protocol https --sort rate --latest 20 --download-timeout 5 --threads 5 --fastest 10 --save /etc/pacman.d/mirrorlist || return 1
+    sudo eos-rankmirrors || return 1
+
+    print -P "%F{cyan}=== 3. Running Full System & AUR Upgrade ===%f"
+    paru -Syu --noconfirm || return 1
+
+    print -P "%F{cyan}=== 4. Saving Installed Package List ===%f"
+    mkdir -p ~/installed_packages
+    pacman -Qqe > ~/installed_packages/pkglist.txt
+
+    print -P "%F{cyan}=== System Update Complete! ===%f"
+}
 
 # Logout command
 alias lo="openvpn3 session-manage --config /etc/openvpn/reflex_vpn.ovpn --disconnect && qdbus org.kde.LogoutPrompt /LogoutPrompt promptLogout"
@@ -106,167 +118,218 @@ alias s='ssh'
 function sa () {
     local selected_profile
     selected_profile=$(sed -n "s/\[profile \(.*\)\]/\1/gp" ~/.aws/config | fzf | awk '{print $1}')
+    export AWS_PROFILE="$selected_profile"
 
     if [ -n "$selected_profile" ]; then
-        echo "AWS_PROFILE is $selected_profile"
-        if [ "$AWS_PROFILE" != "$selected_profile" ]; then
-            export AWS_PROFILE=$selected_profile
-            aws sso login
+        if ! aws sts get-caller-identity --profile "$selected_profile" >/dev/null 2>&1; then
+            print -P "%F{yellow}Logging in with SSO%f"
+            aws sso login --profile "$selected_profile"
         fi
+
+        print -P "%F{green}selected_profile is set to: $selected_profile%f"
         ssh etl-autoload
     else
-        echo "AWS_PROFILE not selected"
+        print -P "%F{red}selected_profile not set%f"
+        exit 1
     fi
 }
-alias sc='ssh -Y etl-prod01 "cat ~/table_defs.json" | xsel --clipboard --input'
+alias sc='ssh -Y etl-prod01 "cat ~/mailgun_error_logs.txt" | wl-copy'
 function ss () {
     local selected_profile
     selected_profile=$(sed -n "s/\[profile \(.*\)\]/\1/gp" ~/.aws/config | fzf | awk '{print $1}')
+    export AWS_PROFILE="$selected_profile"
 
     if [ -n "$selected_profile" ]; then
-        echo "AWS_PROFILE is $selected_profile"
-        if [ "$AWS_PROFILE" != "$selected_profile" ]; then
-            export AWS_PROFILE=$selected_profile
-            aws sso login
+        if ! aws sts get-caller-identity --profile "$selected_profile" >/dev/null 2>&1; then
+            print -P "%F{yellow}Logging in with SSO%f"
+            aws sso login --profile "$selected_profile"
         fi
+
+        print -P "%F{green}selected_profile is set to: $selected_profile%f"
         ssh subpoena-prod
     else
-        echo "AWS_PROFILE not selected"
+        print -P "%F{red}selected_profile not set%f"
+        exit 1
+    fi
+}
+function airflow () {
+    local selected_profile
+    selected_profile=$(sed -n "s/\[profile \(.*\)\]/\1/gp" ~/.aws/config | fzf | awk '{print $1}')
+    export AWS_PROFILE="$selected_profile"
+
+    if [ -n "$selected_profile" ]; then
+        if ! aws sts get-caller-identity --profile "$selected_profile" >/dev/null 2>&1; then
+            print -P "%F{yellow}Logging in with SSO%f"
+            aws sso login --profile "$selected_profile"
+        fi
+
+        print -P "%F{green}selected_profile is set to: $selected_profile%f"
+        ssh bastion.analytics_production.usw2.airflow
+    else
+        print -P "%F{red}selected_profile not set%f"
+        exit 1
     fi
 }
 function sql () {
     local selected_profile
     selected_profile=$(sed -n "s/\[profile \(.*\)\]/\1/gp" ~/.aws/config | fzf | awk '{print $1}')
+    export AWS_PROFILE="$selected_profile"
 
     if [ -n "$selected_profile" ]; then
-        echo "AWS_PROFILE is $selected_profile"
-        if [ "$AWS_PROFILE" != "$selected_profile" ]; then
-            export AWS_PROFILE=$selected_profile
-            aws sso login
+        if ! aws sts get-caller-identity --profile "$selected_profile" >/dev/null 2>&1; then
+            print -P "%F{yellow}Logging in with SSO%f"
+            aws sso login --profile "$selected_profile"
         fi
+
+        print -P "%F{green}selected_profile is set to: $selected_profile%f"
         ssh bastion.analytics_production.usw2
     else
-        echo "AWS_PROFILE not selected"
+        print -P "%F{red}selected_profile not set%f"
+        exit 1
     fi
 }
 function s1 () {
     local selected_profile
     selected_profile=$(sed -n "s/\[profile \(.*\)\]/\1/gp" ~/.aws/config | fzf | awk '{print $1}')
+    export AWS_PROFILE="$selected_profile"
 
     if [ -n "$selected_profile" ]; then
-        echo "AWS_PROFILE is $selected_profile"
-        if [ "$AWS_PROFILE" != "$selected_profile" ]; then
-            export AWS_PROFILE=$selected_profile
-            aws sso login
+        if ! aws sts get-caller-identity --profile "$selected_profile" >/dev/null 2>&1; then
+            print -P "%F{yellow}Logging in with SSO%f"
+            aws sso login --profile "$selected_profile"
         fi
+
+        print -P "%F{green}selected_profile is set to: $selected_profile%f"
         ssh etl-prod01
     else
-        echo "AWS_PROFILE not selected"
+        print -P "%F{red}selected_profile not set%f"
+        exit 1
     fi
 }
 function s2 () {
     local selected_profile
     selected_profile=$(sed -n "s/\[profile \(.*\)\]/\1/gp" ~/.aws/config | fzf | awk '{print $1}')
+    export AWS_PROFILE="$selected_profile"
 
     if [ -n "$selected_profile" ]; then
-        echo "AWS_PROFILE is $selected_profile"
-        if [ "$AWS_PROFILE" != "$selected_profile" ]; then
-            export AWS_PROFILE=$selected_profile
-            aws sso login
+        if ! aws sts get-caller-identity --profile "$selected_profile" >/dev/null 2>&1; then
+            print -P "%F{yellow}Logging in with SSO%f"
+            aws sso login --profile "$selected_profile"
         fi
+
+        print -P "%F{green}selected_profile is set to: $selected_profile%f"
         ssh etl-prod02
     else
-        echo "AWS_PROFILE not selected"
+        print -P "%F{red}selected_profile not set%f"
+        exit 1
     fi
 }
 function s3 () {
     local selected_profile
     selected_profile=$(sed -n "s/\[profile \(.*\)\]/\1/gp" ~/.aws/config | fzf | awk '{print $1}')
+    export AWS_PROFILE="$selected_profile"
 
     if [ -n "$selected_profile" ]; then
-        echo "AWS_PROFILE is $selected_profile"
-        if [ "$AWS_PROFILE" != "$selected_profile" ]; then
-            export AWS_PROFILE=$selected_profile
-            aws sso login
+        if ! aws sts get-caller-identity --profile "$selected_profile" >/dev/null 2>&1; then
+            print -P "%F{yellow}Logging in with SSO%f"
+            aws sso login --profile "$selected_profile"
         fi
+
+        print -P "%F{green}selected_profile is set to: $selected_profile%f"
         ssh etl-prod03
     else
-        echo "AWS_PROFILE not selected"
+        print -P "%F{red}selected_profile not set%f"
+        exit 1
     fi
 }
 function ms1 () {
     local selected_profile
     selected_profile=$(sed -n "s/\[profile \(.*\)\]/\1/gp" ~/.aws/config | fzf | awk '{print $1}')
+    export AWS_PROFILE="$selected_profile"
 
     if [ -n "$selected_profile" ]; then
-        echo "AWS_PROFILE is $selected_profile"
-        if [ "$AWS_PROFILE" != "$selected_profile" ]; then
-            export AWS_PROFILE=$selected_profile
-            aws sso login
+        if ! aws sts get-caller-identity --profile "$selected_profile" >/dev/null 2>&1; then
+            print -P "%F{yellow}Logging in with SSO%f"
+            aws sso login --profile "$selected_profile"
         fi
+
+        print -P "%F{green}selected_profile is set to: $selected_profile%f"
         ssh ps-mindstone-prod-01
     else
-        echo "AWS_PROFILE not selected"
+        print -P "%F{red}selected_profile not set%f"
+        exit 1
     fi
 }
 function ms2 () {
     local selected_profile
     selected_profile=$(sed -n "s/\[profile \(.*\)\]/\1/gp" ~/.aws/config | fzf | awk '{print $1}')
+    export AWS_PROFILE="$selected_profile"
 
     if [ -n "$selected_profile" ]; then
-        echo "AWS_PROFILE is $selected_profile"
-        if [ "$AWS_PROFILE" != "$selected_profile" ]; then
-            export AWS_PROFILE=$selected_profile
-            aws sso login
+        if ! aws sts get-caller-identity --profile "$selected_profile" >/dev/null 2>&1; then
+            print -P "%F{yellow}Logging in with SSO%f"
+            aws sso login --profile "$selected_profile"
         fi
+
+        print -P "%F{green}selected_profile is set to: $selected_profile%f"
         ssh ps-mindstone-prod-02
     else
-        echo "AWS_PROFILE not selected"
+        print -P "%F{red}selected_profile not set%f"
+        exit 1
     fi
 }
 function u1 () {
     local selected_profile
     selected_profile=$(sed -n "s/\[profile \(.*\)\]/\1/gp" ~/.aws/config | fzf | awk '{print $1}')
+    export AWS_PROFILE="$selected_profile"
 
     if [ -n "$selected_profile" ]; then
-        echo "AWS_PROFILE is $selected_profile"
-        if [ "$AWS_PROFILE" != "$selected_profile" ]; then
-            export AWS_PROFILE=$selected_profile
-            aws sso login
+        if ! aws sts get-caller-identity --profile "$selected_profile" >/dev/null 2>&1; then
+            print -P "%F{yellow}Logging in with SSO%f"
+            aws sso login --profile "$selected_profile"
         fi
+
+        print -P "%F{green}selected_profile is set to: $selected_profile%f"
         ssh ps-ultron-pipeline-prod-01
     else
-        echo "AWS_PROFILE not selected"
+        print -P "%F{red}selected_profile not set%f"
+        exit 1
     fi
 }
 function jp () {
     local selected_profile
     selected_profile=$(sed -n "s/\[profile \(.*\)\]/\1/gp" ~/.aws/config | fzf | awk '{print $1}')
+    export AWS_PROFILE="$selected_profile"
 
     if [ -n "$selected_profile" ]; then
-        echo "AWS_PROFILE is $selected_profile"
-        if [ "$AWS_PROFILE" != "$selected_profile" ]; then
-            export AWS_PROFILE=$selected_profile
-            aws sso login
+        if ! aws sts get-caller-identity --profile "$selected_profile" >/dev/null 2>&1; then
+            print -P "%F{yellow}Logging in with SSO%f"
+            aws sso login --profile "$selected_profile"
         fi
+
+        print -P "%F{green}selected_profile is set to: $selected_profile%f"
         ssh ps-jarvis-production-bastion
     else
-        echo "AWS_PROFILE not selected"
+        print -P "%F{red}selected_profile not set%f"
+        exit 1
     fi
 }
 function js () {
     local selected_profile
     selected_profile=$(sed -n "s/\[profile \(.*\)\]/\1/gp" ~/.aws/config | fzf | awk '{print $1}')
+    export AWS_PROFILE="$selected_profile"
 
     if [ -n "$selected_profile" ]; then
-        echo "AWS_PROFILE is $selected_profile"
-        if [ "$AWS_PROFILE" != "$selected_profile" ]; then
-            export AWS_PROFILE=$selected_profile
-            aws sso login
+        if ! aws sts get-caller-identity --profile "$selected_profile" >/dev/null 2>&1; then
+            print -P "%F{yellow}Logging in with SSO%f"
+            aws sso login --profile "$selected_profile"
         fi
+
+        print -P "%F{green}selected_profile is set to: $selected_profile%f"
         ssh jarvis-staging-bastion
     else
-        echo "AWS_PROFILE not selected"
+        print -P "%F{red}selected_profile not set%f"
+        exit 1
     fi
 }
 

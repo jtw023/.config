@@ -8,12 +8,16 @@ Plug 'rcarriga/nvim-dap-ui'
 Plug 'jay-babu/mason-nvim-dap.nvim'
 Plug 'theHamsta/nvim-dap-virtual-text'
 Plug 'nvim-neotest/nvim-nio'
+-- Open Code
+-- Plug 'nickjvandyke/opencode.nvim'
+-- Claude Code
+Plug 'coder/claudecode.nvim'
 -- Avante
 Plug 'MunifTanjim/nui.nvim'
 Plug 'nvim-tree/nvim-web-devicons'
 Plug 'MeanderingProgrammer/render-markdown.nvim'
 Plug 'folke/snacks.nvim'
-Plug 'stevearc/dressing.nvim'
+-- Plug 'stevearc/dressing.nvim'
 -- Plug 'nvim-mini/mini.nvim'
 Plug('olimorris/codecompanion.nvim')
 
@@ -35,8 +39,6 @@ Plug 'aznhe21/actions-preview.nvim'
 Plug 'echasnovski/mini.files'
 -- Vim Easymotion
 Plug 'easymotion/vim-easymotion'
--- NV Term
-Plug 'NvChad/nvterm'
 -- Arduino
 Plug 'stevearc/vim-arduino'
 -- Notify

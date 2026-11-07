@@ -5,12 +5,15 @@ color=485119
 [audacious]
 equalizer_bands=0,0,2,3,2,4,5,6,4,-2
 equalizer_preamp=1
+no_confirm_playlist_delete=TRUE
 repeat=TRUE
 shuffle=TRUE
 
 [audgui]
 filesel_path=/home/jordan/Music/lyrical music/
-no_confirm_playlist_delete=TRUE
+
+[audqt]
+theme=dark
 
 [compressor]
 range=0.7
@@ -25,10 +28,15 @@ remote-source=nowhere
 [mixer]
 channels=1
 
+[pipewire]
+volume_left=45
+volume_right=45
+
 [qtui]
-column_widths=25,25,841,517,50,526,175,25,100,46,75,275,275,275,75,275,175,75
+column_widths=25,25,453,517,50,526,175,25,100,46,75,275,275,275,75,275,175,75,25,190
 infoarea_show_art=FALSE
 menu_visible=FALSE
-player_height=803
-player_width=2048
+player_height=1276
+player_width=2356
+playlist_columns=playing title artist
 statusbar_visible=FALSE

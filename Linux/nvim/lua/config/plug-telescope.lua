@@ -4,27 +4,27 @@ if not status_ok then
     return
 end
 
+local action_status_ok, actions = pcall(require, "telescope.actions")
+if not action_status_ok then
+    vim.notify('telescope broken in config/plug-telescope.lua', 'error')
+    return
+end
+
 local icons_status_ok, icons = pcall(require, "config.plug-cmp.icons")
 if not icons_status_ok then
     vim.notify('icons broken in config/plug-telescope.lua', 'error')
     return
 end
 
--- telescope.load_extension('media_files')
-
--- telescope.register_extension({
---     setup = function(ext_config)
---         filetypes = ext_config.filetypes or { "png", "webm", "jpg", "jpeg", "mp4", "pdf" }
---         find_cmd = ext_config.find_cmd or "rg"
---     end,
--- })
-
 telescope.setup {
     defaults = {
         mappings = {
             i = {
+                ['<C-j>'] = actions.preview_scrolling_down,
+                ['<C-k>'] = actions.preview_scrolling_up,
+                ['<C-l>'] = actions.preview_scrolling_right,
+                ['<C-h>'] = actions.preview_scrolling_left,
                 ["<C-T>"] = function(prompt_bufnr)
-                    local actions = require("telescope.actions")
                     local action_state = require("telescope.actions.state")
                     local picker = action_state.get_current_picker(prompt_bufnr)
                     local selections = picker:get_multi_selection()
@@ -42,6 +42,10 @@ telescope.setup {
                 end,
             },
             n = {
+                ['<C-j>'] = actions.preview_scrolling_down,
+                ['<C-k>'] = actions.preview_scrolling_up,
+                ['<C-l>'] = actions.preview_scrolling_right,
+                ['<C-h>'] = actions.preview_scrolling_left,
                 ["<C-T>"] = function(prompt_bufnr)
                     local actions = require("telescope.actions")
                     local action_state = require("telescope.actions.state")
@@ -104,14 +108,5 @@ telescope.setup {
             theme = "dropdown",
             search_dirs = vim.fn.expand("%:p")
         }
-    },
-    extensions = {
-        -- Not working for some reason. Is this a waste of time?
-        -- media_files = {
-        --     -- filetypes whitelist
-        --     -- defaults to {"png", "jpg", "mp4", "webm", "pdf"}
-        --     filetypes = { "png", "webm", "jpg", "jpeg", "mp4", "pdf" },
-        --     -- find_cmd = "rg", -- find command (defaults to `fd`)
-        -- },
     },
 }

@@ -4,6 +4,18 @@ local nvimOptions = vim.api.nvim_create_augroup("Nvim_Options", { clear = true }
 local formatNvim = vim.api.nvim_create_augroup("Format_Nvim", { clear = true })
 local CodeCompanion = vim.api.nvim_create_augroup("CodeCompanion", { clear = true })
 local expandKey = vim.api.nvim_create_augroup("Expand_Key", { clear = true })
+
+local lint = require("lint")
+vim.list_extend(lint.linters.sqlfluff.args, { "--config", "/home/jordan/bitbucket_repos/reflex_etl/rollups/.sqlfluff" })
+
+vim.api.nvim_create_autocmd("BufEnter", {
+    pattern = "*(proposed)*",
+    callback = function()
+        pcall(vim.cmd, "tab split")
+    end,
+    group = CodeCompanion,
+    desc = "Open Claude diffs in a new tab"
+})
 vim.api.nvim_create_autocmd("User", {
     pattern = "CodeCompanionRequestStarted",
     callback = function()
@@ -25,7 +37,7 @@ vim.api.nvim_create_autocmd({"BufWritePost"}, {
     callback = function()
         -- You can call `try_lint` with a linter name or a list of names to always
         -- run specific linters, independent of the `linters_by_ft` configuration
-        require("lint").try_lint("sqlfluff")
+        lint.try_lint("sqlfluff")
     end,
     group = formatNvim
 })
@@ -97,8 +109,8 @@ vim.api.nvim_create_autocmd({"BufEnter", "BufWinEnter"}, {
         vim.keymap.set('n', '<Leader>=', function()
             vim.cmd("silent! write")
             vim.fn.system({
-                "sqlfluff", "format",
-                "--config", "/home/jordan/bitbucket_repos/jordanw/SQL/.sqlfluff",
+                "sqlfluff", "fix",
+                "--config", "/home/jordan/bitbucket_repos/reflex_etl/rollups/.sqlfluff",
                 vim.fn.expand("%")
             })
             vim.cmd("edit")

@@ -2,7 +2,7 @@
 Actions=new-window;
 Categories=System;TerminalEmulator;
 Comment=A terminal emulator
-Exec=ghostty
+Exec=/bin/zsh -c "sleep 5 && /usr/bin/ghostty"
 Icon=com.mitchellh.ghostty
 Keywords=terminal;tty;pty;
 Name=Ghostty

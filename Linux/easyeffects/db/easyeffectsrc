@@ -10,7 +10,6 @@ visiblePage=pluginsPage
 outputDevice=alsa_output.usb-Chord_Electronics_Ltd_Mojo_413-001-01.analog-stereo
 plugins=stereo_tools#0,equalizer#0,crystalizer#0,crystalizer#1
 useDefaultOutputDevice=false
-visiblePage=pluginsPage
 visiblePlugin=equalizer#0
 
 [TestSignals]
@@ -19,4 +18,4 @@ signalType=pinkNoise
 [Window]
 height=803
 visiblePresetSheetPage=autoloadingPage
-width=2048
+width=1920

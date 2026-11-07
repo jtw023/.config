@@ -4,4 +4,7 @@ if not status_ok_snacks then
     return
 end
 
-snacks.setup({})
+snacks.setup({
+    input = { enabled = true },
+    picker = { enabled = true },
+})

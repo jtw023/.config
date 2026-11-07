@@ -1,4 +1,4 @@
-#files: 860	version: 5.9
+#files: 913	version: 5.9.2
 
 _comps=(
 '-' '_precommand'
@@ -7,6 +7,10 @@ _comps=(
 '5l' '_go'
 '6g' '_go'
 '6l' '_go'
+'7z' '_7zip'
+'7za' '_7zip'
+'7zr' '_7zip'
+'7zz' '_7zip'
 '8g' '_go'
 '8l' '_go'
 'a2ps' '_a2ps'
@@ -23,7 +27,8 @@ _comps=(
 'adb' '_adb'
 'add-zle-hook-widget' '_add-zle-hook-widget'
 'add-zsh-hook' '_add-zsh-hook'
-'admin' '_sccs'
+'age' '_age'
+'age-keygen' '_age'
 'ali' '_mh'
 'alias' '_alias'
 'amaya' '_webbrowser'
@@ -50,12 +55,17 @@ _comps=(
 'appletviewer' '_java'
 'apropos' '_man'
 'apvlv' '_pdf'
+'archbuild' '_devtools'
+'arch-chroot' '_arch-chroot'
+'arch-nspawn' '_devtools'
+'archrelease' '_devtools'
 'arduino-ctags' '_ctags'
 'arecord' '_alsa-utils'
 'arena' '_webbrowser'
 '_arguments' '__arguments'
 'arp' '_arp'
 'arping' '_arping'
+'arptables' '_iptables'
 '-array-value-' '_value'
 'asciidoctor' '_asciidoctor'
 'asciinema' '_asciinema'
@@ -65,6 +75,8 @@ _comps=(
 'atq' '_at'
 'atrm' '_at'
 'attr' '_attr'
+'audit2allow' '_selinux'
+'audit2why' '_selinux'
 'augtool' '_augeas'
 'autoload' '_typeset'
 'avahi-browse' '_avahi'
@@ -72,6 +84,7 @@ _comps=(
 'avahi-resolve' '_avahi'
 'avahi-resolve-address' '_avahi'
 'avahi-resolve-host-name' '_avahi'
+'avcstat' '_selinux'
 'awk' '_awk'
 'b2sum' '_md5sum'
 'barbican' '_openstack'
@@ -88,6 +101,7 @@ _comps=(
 'bibtex' '_bibtex'
 'bindkey' '_bindkey'
 'bison' '_bison'
+'blkid' '_blkid'
 'bluetoothctl' '_bluetoothctl'
 'bmake' '_make'
 'bogofilter' '_bogofilter'
@@ -135,6 +149,7 @@ _comps=(
 'bzr' '_bzr'
 'c++' '_gcc'
 'cabal' '_cabal'
+'cacaclock' '_cacaclock'
 'cal' '_cal'
 'calendar' '_calendar'
 'cat' '_cat'
@@ -142,7 +157,6 @@ _comps=(
 'cc' '_gcc'
 'ccal' '_ccal'
 'cd' '_cd'
-'cdc' '_sccs'
 'cdcd' '_cdcd'
 'cdr' '_cdr'
 'cdrdao' '_cdrdao'
@@ -152,10 +166,15 @@ _comps=(
 'cftp' '_twisted'
 'chage' '_users'
 'chattr' '_chattr'
-'chcon' '_chcon'
+'chcon' '_selinux'
 'chdir' '_cd'
+'chdman' '_chdman'
+'checkmodule' '_selinux'
+'checkpkg' '_devtools'
+'checkpolicy' '_selinux'
 'checkupdates' '_checkupdates'
 'chfn' '_users'
+'chg' '_hg'
 'chgrp' '_chown'
 'chimera' '_webbrowser'
 'chkconfig' '_chkconfig'
@@ -181,17 +200,22 @@ _comps=(
 'cmp' '_cmp'
 'co' '_rcs'
 'code' '_code'
+'col' '_col'
 'column' '_column'
-'comb' '_sccs'
 'combine' '_imagemagick'
 'combinediff' '_patchutils'
 'comm' '_comm'
 '-command-' '_autocd'
 'command' '_command'
 '-command-line-' '_normal'
+'commitpkg' '_devtools'
+'communitypkg' '_devtools'
+'community-stagingpkg' '_devtools'
+'community-testingpkg' '_devtools'
 'comp' '_mh'
 'compadd' '_compadd'
 'compdef' '_compdef'
+'compinit' '_compinit'
 'composer' '_composer'
 'composer.phar' '_composer'
 'composite' '_imagemagick'
@@ -202,6 +226,7 @@ _comps=(
 'configure' '_configure'
 'convert' '_imagemagick'
 'coredumpctl' '_coredumpctl'
+'corepkg' '_devtools'
 'cowsay' '_cowsay'
 'cowthink' '_cowsay'
 'cp' '_cp'
@@ -240,7 +265,6 @@ _comps=(
 'dd' '_dd'
 'declare' '_typeset'
 '-default-' '_default'
-'delta' '_sccs'
 'designate' '_openstack'
 'devtodo' '_devtodo'
 'df' '_df'
@@ -249,6 +273,7 @@ _comps=(
 'dict' '_dict'
 'diff' '_diff'
 'diff3' '_diff3'
+'diffpkg' '_devtools'
 'diffstat' '_diffstat'
 'dig' '_dig'
 'dillo' '_webbrowser'
@@ -277,6 +302,12 @@ _comps=(
 'dsh' '_dsh'
 'dtruss' '_dtruss'
 'du' '_du'
+'_dunst' '_dunst'
+'dunst' '_dunst'
+'_dunstctl' '_dunstctl'
+'dunstctl' '_dunstctl'
+'_dunstify' '_dunstify'
+'dunstify' '_dunstify'
 'dvibook' '_dvi'
 'dviconcat' '_dvi'
 'dvicopy' '_dvi'
@@ -289,7 +320,9 @@ _comps=(
 'dwb' '_webbrowser'
 'e2label' '_e2label'
 'eatmydata' '_precommand'
+'ebtables' '_iptables'
 'ecasound' '_ecasound'
+'echo' '_echo'
 'echotc' '_echotc'
 'echoti' '_echoti'
 'ed' '_ed'
@@ -324,6 +357,8 @@ _comps=(
 'express' '_webbrowser'
 'extcheck' '_java'
 'extractres' '_psutils'
+'extrapkg' '_devtools'
+'extra-x86_64-build' '_devtools'
 'fakeroot' '_fakeroot'
 'false' '_nothing'
 'fc' '_fc'
@@ -339,13 +374,16 @@ _comps=(
 'filterdiff' '_patchutils'
 'find' '_find'
 'findaffix' '_ispell'
+'finddeps' '_devtools'
 'findmnt' '_findmnt'
 'finger' '_finger'
 'firefox' '_mozilla'
 'firewall-cmd' '_firewalld'
 'firewall-offline-cmd' '_firewalld'
 '-first-' '_first'
+'fish' '_fish'
 'fixdlsrps' '_psutils'
+'fixfiles' '_selinux'
 'fixfmps' '_psutils'
 'fixmacps' '_psutils'
 'fixpsditps' '_psutils'
@@ -362,6 +400,7 @@ _comps=(
 'flist' '_mh'
 'flists' '_mh'
 'float' '_typeset'
+'flua' '_lua'
 'fmt' '_fmt'
 'fmttest' '_mh'
 'fned' '_zed'
@@ -380,6 +419,7 @@ _comps=(
 'functions' '_typeset'
 'fuser' '_fuser'
 'fusermount' '_fusermount'
+'fusermount3' '_fusermount'
 'fwhois' '_whois'
 'g++' '_gcc'
 'galeon' '_webbrowser'
@@ -408,11 +448,12 @@ _comps=(
 'gdiff' '_diff'
 'gdu' '_du'
 'geany' '_geany'
+'gecho' '_echo'
 'gegrep' '_grep'
 'gem' '_gem'
+'genfstab' '_genfstab'
 'genisoimage' '_genisoimage'
 'genv' '_env'
-'get' '_sccs'
 'getafm' '_psutils'
 'getconf' '_getconf'
 'getent' '_getent'
@@ -422,6 +463,8 @@ _comps=(
 'getmail' '_getmail'
 'getopt' '_getopt'
 'getopts' '_vars'
+'getpidprevcon' '_selinux'
+'getsebool' '_selinux'
 'gex' '_vim'
 'gexpand' '_unexpand'
 'gfgrep' '_grep'
@@ -441,6 +484,7 @@ _comps=(
 'git' '_git'
 'git-cvsserver' '_git'
 'gitk' '_git'
+'gitleaks' '_gitleaks'
 'git-receive-pack' '_git'
 'git-shell' '_git'
 'git-upload-archive' '_git'
@@ -450,6 +494,7 @@ _comps=(
 'gln' '_ln'
 'global' '_global'
 'glocate' '_locate'
+'glow' '_glow'
 'gls' '_ls'
 'gm' '_graphicsmagick'
 'gmake' '_make'
@@ -463,6 +508,8 @@ _comps=(
 'gnl' '_nl'
 'gnocchi' '_openstack'
 'gnome-gv' '_gnome-gv'
+'gnome-unstable-x86_64-build' '_devtools'
+'gnumake' '_make'
 'gnumfmt' '_numfmt'
 'gnupod_addsong' '_gnupod'
 'gnupod_addsong.pl' '_gnupod'
@@ -518,7 +565,7 @@ _comps=(
 'gshuf' '_shuf'
 'gslj' '_pspdf'
 'gslp' '_pspdf'
-'gsnd' '_pspdf'
+'gsnd' '_ghostscript'
 'gsort' '_sort'
 'gsplit' '_split'
 'gstat' '_stat'
@@ -559,6 +606,7 @@ _comps=(
 'guilt-status' '_guilt'
 'guilt-top' '_guilt'
 'guilt-unapplied' '_guilt'
+'gum' '_gum'
 'guname' '_uname'
 'gunexpand' '_unexpand'
 'guniq' '_uniq'
@@ -577,12 +625,13 @@ _comps=(
 'gzgrep' '_grep'
 'gzilla' '_webbrowser'
 'gzip' '_gzip'
+'hardlink' '_hardlink'
 'hash' '_hash'
 'hd' '_hexdump'
 'head' '_head'
 'heat' '_openstack'
-'help' '_sccs'
 'hexdump' '_hexdump'
+'hg' '_hg'
 'hilite' '_precommand'
 'histed' '_zed'
 'history' '_fc'
@@ -591,6 +640,7 @@ _comps=(
 'hostnamectl' '_hostnamectl'
 'hotjava' '_webbrowser'
 'htop' '_htop'
+'hyprshade' '_hyprshade'
 'iceweasel' '_mozilla'
 'icombine' '_ispell'
 'iconv' '_iconv'
@@ -651,7 +701,9 @@ _comps=(
 'kcmshell6' '_systemsettings'
 'kdeconnect-cli' '_kdeconnect'
 'kde-inhibit' '_kde-inhibit'
+'kde-unstable-x86_64-build' '_devtools'
 'kernel-install' '_kernel-install'
+'keyring' '_keyring'
 'keystone' '_openstack'
 'keytool' '_java'
 'kfmclient' '_kfmclient'
@@ -676,6 +728,16 @@ _comps=(
 'lastb' '_last'
 'latex' '_tex'
 'latexmk' '_tex'
+'ldapadd' '_openldap'
+'ldapcompare' '_openldap'
+'ldapdelete' '_openldap'
+'ldapexop' '_openldap'
+'ldapmodify' '_openldap'
+'ldapmodrdn' '_openldap'
+'ldappasswd' '_openldap'
+'ldapsearch' '_openldap'
+'ldapurl' '_openldap'
+'ldapwhoami' '_openldap'
 'ldconfig' '_ldconfig'
 'ldconfig.real' '_ldconfig'
 'ldd' '_ldd'
@@ -688,6 +750,7 @@ _comps=(
 'links' '_links'
 'links2' '_links'
 'linux' '_uml'
+'lksh' '_sh'
 'lldb' '_lldb'
 'llvm-g++' '_gcc'
 'llvm-gcc' '_gcc'
@@ -724,7 +787,23 @@ _comps=(
 'lsusb' '_lsusb'
 'ltrace' '_ltrace'
 'lua' '_lua'
+'lualatex' '_tex'
 'luarocks' '_luarocks'
+'lvchange' '_lvm2'
+'lvconvert' '_lvm2'
+'lvcreate' '_lvm2'
+'lvdisplay' '_lvm2'
+'lvextend' '_lvm2'
+'lvm' '_lvm2'
+'lvmconfig' '_lvm2'
+'lvmdiskscan' '_lvm2'
+'lvmdump' '_lvm2'
+'lvreduce' '_lvm2'
+'lvremove' '_lvm2'
+'lvrename' '_lvm2'
+'lvresize' '_lvm2'
+'lvs' '_lvm2'
+'lvscan' '_lvm2'
 'lynx' '_lynx'
 'lz4' '_lz4'
 'lz4c' '_lz4'
@@ -740,14 +819,19 @@ _comps=(
 'Mail' '_mail'
 'mailx' '_mail'
 'make' '_make'
+'makechrootpkg' '_devtools'
 'makeinfo' '_texinfo'
 'makepkg' '_pacman'
+'makerepropkg' '_devtools'
+'mako' '_mako'
+'makoctl' '_makoctl'
 'man' '_man'
 'manage.py' '_django'
 'manila' '_openstack'
 'mark' '_mh'
 'mat' '_mat'
 'mat2' '_mat2'
+'matchpathcon' '_selinux'
 '-math-' '_math'
 'matlab' '_matlab'
 'mattrib' '_mtools'
@@ -778,6 +862,7 @@ _comps=(
 'mhstore' '_mh'
 'mii-tool' '_mii-tool'
 'mistral' '_openstack'
+'mkarchroot' '_devtools'
 'mkdir' '_mkdir'
 'mkfifo' '_mkfifo'
 'mkisofs' '_growisofs'
@@ -820,6 +905,11 @@ _comps=(
 'mtoolstest' '_mtools'
 'mtr' '_mtr'
 'mtype' '_mtools'
+'multilib-build' '_devtools'
+'multilibpkg' '_devtools'
+'multilib-staging-build' '_devtools'
+'multilib-testing-build' '_devtools'
+'multilib-testingpkg' '_devtools'
 'munchlist' '_ispell'
 'mupdf' '_mupdf'
 'murano' '_openstack'
@@ -835,6 +925,8 @@ _comps=(
 'mysqlimport' '_mysql_utils'
 'mysqlshow' '_mysql_utils'
 'nail' '_mail'
+'namei' '_namei'
+'nano' '_nano'
 'native2ascii' '_java'
 'nautilus' '_nautilus'
 'nawk' '_awk'
@@ -843,7 +935,9 @@ _comps=(
 'ncftp' '_ncftp'
 'ncl' '_nedit'
 'nedit' '_nedit'
+'nedit-client' '_nedit'
 'nedit-nc' '_nedit'
+'neomutt' '_mutt'
 'netcat' '_netcat'
 'netctl' '_netctl'
 'netctl-auto' '_netctl'
@@ -854,6 +948,7 @@ _comps=(
 'neutron' '_openstack'
 'new' '_mh'
 'newgrp' '_groups'
+'newrole' '_selinux'
 'next' '_mh'
 'nginx' '_nginx'
 'ngrep' '_ngrep'
@@ -892,6 +987,7 @@ _comps=(
 'opusdec' '_opustools'
 'opusenc' '_opustools'
 'opusinfo' '_opustools'
+'osh' '_sh'
 'p11-kit' '_p11-kit'
 'p4' '_perforce'
 'p4d' '_perforce'
@@ -911,15 +1007,18 @@ _comps=(
 'pacscripts' '_pacscripts'
 'pacsearch' '_pacsearch'
 'pacsort' '_pacsort'
+'pacstrap' '_pacstrap'
 'pactl' '_pulseaudio'
 'pactree' '_pactree'
 'padsp' '_pulseaudio'
 'pandoc' '_pandoc'
+'papers' '_papers'
 'paplay' '_pulseaudio'
 'parallel' '_parallel'
 '-parameter-' '_parameter'
 'parec' '_pulseaudio'
 'parecord' '_pulseaudio'
+'paru' '_paru'
 'passwd' '_users'
 'paste' '_paste'
 'pasuspender' '_pulseaudio'
@@ -945,6 +1044,7 @@ _comps=(
 'pdksh' '_sh'
 'perf' '_perf'
 'perl' '_perl'
+'perlbrew' '_perlbrew'
 'perldoc' '_perldoc'
 'pfiles' '_pids'
 'pflags' '_pids'
@@ -961,6 +1061,7 @@ _comps=(
 'picocom' '_picocom'
 'pidof' '_pidof'
 'pidstat' '_sysstat'
+'pidwait' '_pgrep'
 'pigz' '_gzip'
 'pine' '_pine'
 'pinef' '_pine'
@@ -969,11 +1070,13 @@ _comps=(
 'ping6' '_ping'
 'pkgadd' '_pkgadd'
 'pkg-config' '_pkg-config'
+'pkgctl' '_devtools'
 'pkgfile' '_pkgfile'
 'pkginfo' '_pkginfo'
 'pkgrm' '_pkgrm'
 'pkill' '_pgrep'
 'plasmashell' '_plasmashell'
+'playerctl' '_playerctl'
 'pldd' '_pids'
 'pmake' '_make'
 'pman' '_perl_modules'
@@ -994,6 +1097,7 @@ _comps=(
 'policytool' '_java'
 'pon' '_pon'
 'popd' '_directory_stack'
+'posh' '_sh'
 'postconf' '_postfix'
 'postgres' '_postgresql'
 'postmaster' '_postgresql'
@@ -1007,8 +1111,6 @@ _comps=(
 'printf' '_print'
 'prompt' '_prompt'
 'prove' '_prove'
-'prs' '_sccs'
-'prt' '_sccs'
 'prun' '_pids'
 'ps' '_ps'
 'ps2ascii' '_pspdf'
@@ -1039,6 +1141,15 @@ _comps=(
 'pump' '_pump'
 'pushd' '_cd'
 'pv' '_pv'
+'pvchange' '_lvm2'
+'pvck' '_lvm2'
+'pvcreate' '_lvm2'
+'pvdisplay' '_lvm2'
+'pvmove' '_lvm2'
+'pvremove' '_lvm2'
+'pvresize' '_lvm2'
+'pvs' '_lvm2'
+'pvscan' '_lvm2'
 'pwait' '_pids'
 'pwdx' '_pids'
 'pwgen' '_pwgen'
@@ -1074,8 +1185,11 @@ _comps=(
 '-redirect-,>,gzip' '_gzip'
 '-redirect-,<,uncompress' '_compress'
 '-redirect-,<,unxz' '_xz'
+'-redirect-,<,unzstd' '_zstd'
 '-redirect-,<,xz' '_xz'
 '-redirect-,>,xz' '_xz'
+'-redirect-,<,zstd' '_zstd'
+'-redirect-,>,zstd' '_zstd'
 'refile' '_mh'
 'rehash' '_hash'
 'reindexdb' '_postgresql'
@@ -1085,16 +1199,19 @@ _comps=(
 'repl' '_mh'
 'resolvectl' '_resolvectl'
 'restart' '_initctl'
+'restorecon' '_selinux'
 'retawq' '_webbrowser'
+'reuse' '_reuse'
 'rg' '_rg'
 'rgrep' '_grep'
 'rgview' '_vim'
 'rgvim' '_vim'
 'ri' '_ri'
+'rksh' '_sh'
+'rksh93' '_sh'
 'rlogin' '_rlogin'
 'rm' '_rm'
 'rmd160' '_cksum'
-'rmdel' '_sccs'
 'rmdir' '_rmdir'
 'rmf' '_mh'
 'rmic' '_java'
@@ -1102,6 +1219,7 @@ _comps=(
 'rmiregistry' '_java'
 'rmm' '_mh'
 'rmmod' '_rmmod'
+'rnano' '_nano'
 'route' '_route'
 'rrdtool' '_rrdtool'
 'rsh' '_rlogin'
@@ -1113,6 +1231,7 @@ _comps=(
 'ruby' '_ruby'
 'ruby-mri' '_ruby'
 'run0' '_run0'
+'runcon' '_selinux'
 'run-help' '_run-help'
 'rup' '_hosts'
 'rusage' '_precommand'
@@ -1121,10 +1240,10 @@ _comps=(
 'rwho' '_hosts'
 'rxvt' '_urxvt'
 's2p' '_sed'
-'sact' '_sccs'
 'sadf' '_sysstat'
 'sahara' '_openstack'
 'sar' '_sysstat'
+'satty' '_satty'
 'scan' '_mh'
 'sccs' '_sccs'
 'sccsdiff' '_sccs'
@@ -1137,19 +1256,36 @@ _comps=(
 'scriptreplay' '_script'
 'sd' '_sd'
 'seaf-cli' '_seafile'
+'sealert' '_selinux'
+'secon' '_selinux'
 'sed' '_sed'
+'sedismod' '_selinux'
+'sedta' '_selinux'
+'seinfo' '_selinux'
+'selinuxconlist' '_selinux'
+'selinuxdefcon' '_selinux'
+'selinuxexeccon' '_selinux'
+'semanage' '_selinux'
+'semodule' '_selinux'
+'semodule_unpackage' '_selinux'
 'senlin' '_openstack'
 'sensors' '_sensors'
 'sensors-detect' '_sensors-detect'
+'sepolgen' '_selinux'
+'sepolicy' '_selinux'
 'seq' '_seq'
 'serialver' '_java'
 'service' '_service'
+'sesearch' '_selinux'
+'sestatus' '_selinux'
 'set' '_set'
+'setenforce' '_selinux'
 'setfacl' '_setfacl'
 'setfacl.exe' '_setfacl'
 'setfattr' '_attr'
 'setopt' '_setopt'
 'setpriv' '_setpriv'
+'setsebool' '_selinux'
 'setsid' '_setsid'
 'setxkbmap' '_setxkbmap'
 'sftp' '_ssh'
@@ -1173,6 +1309,7 @@ _comps=(
 'shtab' '_shtab'
 'shuf' '_shuf'
 'shutdown' '_shutdown'
+'sioyek' '_sioyek'
 'sisu' '_sisu'
 'skein1024' '_cksum'
 'skein256' '_cksum'
@@ -1189,6 +1326,7 @@ _comps=(
 'smbstatus' '_samba'
 'soa' '_hosts'
 'socket' '_socket'
+'sogrep' '_devtools'
 'sort' '_sort'
 'sortm' '_mh'
 'source' '_source'
@@ -1208,13 +1346,15 @@ _comps=(
 'sshfs' '_sshfs'
 'ssh-keygen' '_ssh'
 'ssh-keyscan' '_ssh'
+'stagingpkg' '_devtools'
+'staging-x86_64-build' '_devtools'
 'star' '_tar'
 'start' '_initctl'
 'stat' '_stat'
 'status' '_initctl'
 'stdbuf' '_stdbuf'
-'stg' '_stgit'
 'stop' '_initctl'
+'storagectl' '_storagectl'
 'stow' '_stow'
 'strace' '_strace'
 'strace64' '_strace'
@@ -1238,6 +1378,8 @@ _comps=(
 'svnliteadmin' '_subversion'
 'swaks' '_swaks'
 'swanctl' '_swanctl'
+'swaync' '_swaync'
+'swaync-client' '_swaync-client'
 'swift' '_swift'
 'swiftc' '_swift'
 'sync' '_nothing'
@@ -1248,8 +1390,10 @@ _comps=(
 'systemd-cat' '_systemd'
 'systemd-cgls' '_systemd'
 'systemd-cgtop' '_systemd'
+'systemd-cryptenroll' '_systemd-cryptenroll'
 'systemd-delta' '_systemd-delta'
 'systemd-detect-virt' '_systemd'
+'systemd-hwdb' '_systemd-hwdb'
 'systemd-id128' '_systemd-id128'
 'systemd-inhibit' '_systemd-inhibit'
 'systemd-machine-id-setup' '_systemd'
@@ -1258,6 +1402,8 @@ _comps=(
 'systemd-path' '_systemd-path'
 'systemd-resolve' '_resolvectl'
 'systemd-run' '_systemd-run'
+'systemd-sysinstall' '_systemd-sysinstall'
+'systemd-sysupdate' '_systemd-sysupdate'
 'systemd-tmpfiles' '_systemd-tmpfiles'
 'systemd-tty-ask-password-agent' '_systemd'
 'systemsettings' '_systemsettings'
@@ -1277,6 +1423,9 @@ _comps=(
 'tdr' '_devtodo'
 'tee' '_tee'
 'telnet' '_telnet'
+'terraform' '_terraform'
+'testingpkg' '_devtools'
+'testing-x86_64-build' '_devtools'
 'tex' '_tex'
 'texi2any' '_texinfo'
 'texi2dvi' '_texinfo'
@@ -1311,6 +1460,7 @@ _comps=(
 'traceroute' '_hosts'
 'transmission-remote' '_transmission'
 'trap' '_trap'
+'trash' '_trash'
 'tree' '_tree'
 'tree-sitter' '_tree-sitter'
 'trial' '_twisted'
@@ -1345,7 +1495,6 @@ _comps=(
 'uncompress' '_compress'
 'unexpand' '_unexpand'
 'unfunction' '_functions'
-'unget' '_sccs'
 'unhash' '_unhash'
 'uniq' '_uniq'
 'unison' '_unison'
@@ -1364,6 +1513,8 @@ _comps=(
 'unwrapdiff' '_patchutils'
 'unxz' '_xz'
 'unzip' '_zip'
+'unzstd' '_zstd'
+'updatectl' '_updatectl'
 'updpkgsums' '_updpkgsums'
 'upower' '_upower'
 'uptime' '_uptime'
@@ -1379,8 +1530,8 @@ _comps=(
 'usermod' '_user_admin'
 'uv' '_uv'
 'vacuumdb' '_postgresql'
-'val' '_sccs'
 'valgrind' '_valgrind'
+'validatetrans' '_selinux'
 '-value-' '_value'
 '-value-,ADB_TRACE,-default-' '_adb'
 '-value-,ANDROID_LOG_TAGS,-default-' '_adb'
@@ -1388,8 +1539,10 @@ _comps=(
 '-value-,ANSIBLE_INVENTORY_ENABLED,-default-' '_ansible'
 '-value-,ANSIBLE_STDOUT_CALLBACK,-default-' '_ansible'
 '-value-,ANT_ARGS,-default-' '_ant'
+'-value-,CC,-default-' '_gcc'
 '-value-,CFLAGS,-default-' '_gcc'
 '-value-,CPPFLAGS,-default-' '_gcc'
+'-value-,CXX,-default-' '_gcc'
 '-value-,CXXFLAGS,-default-' '_gcc'
 '-value-,DBUS_SESSION_BUS_ADDRESS,-default-' '_sd_bus_address'
 '-value-,DBUS_SYSTEM_BUS_ADDRESS,-default-' '_sd_bus_address'
@@ -1439,6 +1592,25 @@ _comps=(
 'varlinkctl' '_varlinkctl'
 'vcs_info_hookadd' '_vcs_info'
 'vcs_info_hookdel' '_vcs_info'
+'vgcfgbackup' '_lvm2'
+'vgcfgrestore' '_lvm2'
+'vgchange' '_lvm2'
+'vgck' '_lvm2'
+'vgconvert' '_lvm2'
+'vgcreate' '_lvm2'
+'vgdisplay' '_lvm2'
+'vgexport' '_lvm2'
+'vgextend' '_lvm2'
+'vgimport' '_lvm2'
+'vgimportclone' '_lvm2'
+'vgmerge' '_lvm2'
+'vgmknodes' '_lvm2'
+'vgreduce' '_lvm2'
+'vgremove' '_lvm2'
+'vgrename' '_lvm2'
+'vgs' '_lvm2'
+'vgscan' '_lvm2'
+'vgsplit' '_lvm2'
 'vi' '_vi'
 'view' '_vi'
 'vim' '_vim'
@@ -1464,7 +1636,6 @@ _comps=(
 'watcher' '_openstack'
 'wc' '_wc'
 'wget' '_wget'
-'what' '_sccs'
 'whatis' '_man'
 'whence' '_which'
 'where' '_which'
@@ -1495,6 +1666,7 @@ _comps=(
 'xelatex' '_tex'
 'xetex' '_tex'
 'xev' '_x_utils'
+'xfconf-query' '_xfconf-query'
 'xfd' '_x_utils'
 'xfig' '_xfig'
 'xfontsel' '_x_utils'
@@ -1540,7 +1712,7 @@ _comps=(
 'xzcat' '_xz'
 'yafc' '_yafc'
 'yash' '_sh'
-'yay' '_yay'
+'ykman' '_ykman'
 'ypbind' '_yp'
 'ypcat' '_yp'
 'ypmatch' '_yp'
@@ -1551,8 +1723,10 @@ _comps=(
 'ypset' '_yp'
 'ypwhich' '_yp'
 'ypxfr' '_yp'
+'ysh' '_sh'
 'ytalk' '_other_accounts'
 'zargs' '_zargs'
+'zathura' '_zathura'
 'zcalc' '_zcalc'
 '-zcalc-line-' '_zcalc_line'
 'zcat' '_zcat'
@@ -1595,6 +1769,10 @@ _comps=(
 'zsh-mime-handler' '_zsh-mime-handler'
 'zsocket' '_zsocket'
 'zstat' '_stat'
+'zstd' '_zstd'
+'zstdcat' '_zstd'
+'zstdmt' '_zstd'
+'zstream' '_zfs'
 'zstyle' '_zstyle'
 'ztodo' '_ztodo'
 'zun' '_openstack'
@@ -1603,8 +1781,15 @@ _comps=(
 
 _services=(
 'bzcat' 'bunzip2'
+'communitypkg' 'commitpkg'
+'community-stagingpkg' 'commitpkg'
+'community-testingpkg' 'commitpkg'
+'corepkg' 'commitpkg'
+'extrapkg' 'commitpkg'
+'extra-x86_64-build' 'archbuild'
 'gchgrp' 'chgrp'
 'gchown' 'chown'
+'gnome-unstable-x86_64-build' 'archbuild'
 'gnupod_addsong.pl' 'gnupod_addsong'
 'gnupod_check.pl' 'gnupod_check'
 'gnupod_INIT.pl' 'gnupod_INIT'
@@ -1612,13 +1797,20 @@ _services=(
 'gpg2' 'gpg'
 'gzcat' 'gunzip'
 'iceweasel' 'firefox'
+'kde-unstable-x86_64-build' 'archbuild'
 'lzcat' 'unxz'
 'lzma' 'xz'
 'Mail' 'mail'
 'mailx' 'mail'
 'mktunes.pl' 'mktunes'
+'multilib-build' 'archbuild'
+'multilibpkg' 'commitpkg'
+'multilib-staging-build' 'archbuild'
+'multilib-testing-build' 'archbuild'
+'multilib-testingpkg' 'commitpkg'
 'nail' 'mail'
 'ncl' 'nc'
+'nedit-client' 'nc'
 'nedit-nc' 'nc'
 'pacman.static' 'pacman'
 'pcat' 'unpack'
@@ -1632,13 +1824,20 @@ _services=(
 '-redirect-,>,gzip' 'gunzip'
 '-redirect-,<,uncompress' 'uncompress'
 '-redirect-,<,unxz' 'unxz'
+'-redirect-,<,unzstd' 'unzstd'
 '-redirect-,<,xz' 'xz'
 '-redirect-,>,xz' 'unxz'
+'-redirect-,<,zstd' 'zstd'
+'-redirect-,>,zstd' 'unzstd'
 'remsh' 'rsh'
 'slogin' 'ssh'
+'stagingpkg' 'commitpkg'
+'staging-x86_64-build' 'archbuild'
 'svnadmin-static' 'svnadmin'
 'svnlite' 'svn'
 'svnliteadmin' 'svnadmin'
+'testingpkg' 'commitpkg'
+'testing-x86_64-build' 'archbuild'
 'tunes2pod.pl' 'tunes2pod'
 'unlzma' 'unxz'
 'xelatex' 'latex'
@@ -1715,27 +1914,33 @@ bindkey '^[,' _history-complete-newer
 bindkey '^[/' _history-complete-older
 bindkey '^[~' _bash_complete-word
 
-autoload -Uz _bat _bluetoothctl _bootctl _borg _busctl \
-            _bwrap _checkupdates _coredumpctl _ctr _curl \
-            _dkms _docker _dolphin _downgrade _fd \
-            _firewalld _gh _ghostty _hostnamectl _img2sixel \
-            _insmod _journalctl _kde-inhibit _kernel-install _konsole \
-            _krunner _kscreen-doctor _localectl _loginctl _lsd \
-            _lsmod _machinectl _mpv _netctl _networkctl \
-            _ninja _oomctl _p11-kit _paccache _pacdiff \
-            _pacignore _paclist _paclog-pkglist _pacman _pacscripts \
-            _pacsearch _pacsort _pactree _parallel _pkgfile \
-            _plasmashell _powerprofilesctl _pulseaudio _pyenv _rankmirrors \
-            _resolvectl _rg _rmmod _run0 _sd \
-            _sd_bus_address _sd_hosts_or_user_at_host _sd_machines _sd_outputmodes _sd_unit_files \
-            _sensors _sensors-detect _shtab _systemctl _systemd \
-            _systemd-analyze _systemd-delta _systemd-id128 _systemd-inhibit _systemd-nspawn \
-            _systemd-path _systemd-run _systemd-tmpfiles _systemsettings _timedatectl \
-            _tldr _tree-sitter _trust _udevadm _udisks2 \
-            _updpkgsums _upower _userdbctl _uv _varlinkctl \
-            _wikiman _wl-copy _wl-paste _wpctl _yay \
-            _zoxide _cdr _all_labels _all_matches _alternative \
-            _approximate _arg_compile _arguments _bash_completions _cache_invalid \
+autoload -Uz _arch-chroot _bat _bluetoothctl _bootctl _borg \
+            _busctl _bwrap _checkupdates _coredumpctl _ctr \
+            _curl _devtools _dkms _docker _dolphin \
+            _downgrade _dunst _dunstctl _dunstify _fd \
+            _firewalld _genfstab _gh _ghostty _gitleaks \
+            _glow _gum _hg _hostnamectl _hyprshade \
+            _img2sixel _insmod _journalctl _kde-inhibit _kernel-install \
+            _keyring _konsole _krunner _kscreen-doctor _localectl \
+            _loginctl _lsd _lsmod _machinectl _mako \
+            _makoctl _mpv _netctl _networkctl _ninja \
+            _oomctl _p11-kit _paccache _pacdiff _pacignore \
+            _paclist _paclog-pkglist _pacman _pacscripts _pacsearch \
+            _pacsort _pacstrap _pactree _parallel _paru \
+            _pkgfile _plasmashell _playerctl _powerprofilesctl _pulseaudio \
+            _pyenv _rankmirrors _resolvectl _reuse _rg \
+            _rmmod _run0 _satty _sd _sd_bus_address \
+            _sd_hosts_or_user_at_host _sd_machines _sd_outputmodes _sd_unit_files _sensors \
+            _sensors-detect _shtab _storagectl _swaync _swaync-client \
+            _systemctl _systemd _systemd-analyze _systemd-cryptenroll _systemd-delta \
+            _systemd-hwdb _systemd-id128 _systemd-inhibit _systemd-nspawn _systemd-path \
+            _systemd-run _systemd-sysinstall _systemd-sysupdate _systemd-tmpfiles _systemsettings \
+            _terraform _timedatectl _tldr _tree-sitter _trust \
+            _udevadm _udisks2 _updatectl _updpkgsums _upower \
+            _userdbctl _uv _varlinkctl _wikiman _wl-copy \
+            _wl-paste _wpctl _ykman _zathura _zoxide \
+            _cdr _all_labels _all_matches _alternative _approximate \
+            _arg_compile _arguments _as_if _bash_completions _cache_invalid \
             _call_function _combination _complete _complete_debug _complete_help \
             _complete_help_generic _complete_tag _comp_locale _correct _correct_filename \
             _correct_word _describe _description _dispatch _expand \
@@ -1747,146 +1952,151 @@ autoload -Uz _bat _bluetoothctl _bootctl _borg _busctl \
             _regex_arguments _regex_words _requested _retrieve_cache _sep_parts \
             _sequence _set_command _setup _store_cache _sub_commands \
             _tags _user_expand _values _wanted _acpi \
-            _acpitool _alsa-utils _analyseplugin _basenc _brctl \
-            _btrfs _capabilities _chattr _chcon _choom \
-            _chrt _cpupower _cryptsetup _dkms _e2label \
-            _ethtool _findmnt _free _fuse_arguments _fusermount \
-            _fuse_values _gpasswd _htop _iconvconfig _ionice \
-            _ipset _iptables _iwconfig _kpartx _losetup \
-            _lsattr _lsblk _lsns _lsusb _ltrace \
+            _acpitool _alsa-utils _analyseplugin _basenc _blkid \
+            _brctl _btrfs _capabilities _chattr _choom \
+            _chrt _cpupower _cryptsetup _e2label _ethtool \
+            _findmnt _free _fuse_arguments _fusermount _fuse_values \
+            _gpasswd _htop _iconvconfig _ionice _ipset \
+            _iptables _iwconfig _kpartx _losetup _lsattr \
+            _lsblk _lsns _lsusb _ltrace _lvm2 \
             _mat _mat2 _mdadm _mii-tool _modutils \
-            _mondo _networkmanager _nsenter _opkg _perf \
-            _pidof _pmap _qdbus _schedtool _selinux_contexts \
-            _selinux_roles _selinux_types _selinux_users _setpriv _setsid \
-            _slabtop _ss _sshfs _strace _sysstat \
-            _tload _tpb _tracepath _tune2fs _uml \
-            _unshare _valgrind _vserver _wakeup_capable_devices _wipefs \
-            _wpa_cli _a2ps _aap _abcde _absolute_command_paths \
-            _ack _adb _ansible _ant _antiword \
-            _apachectl _apm _arch_archives _arch_namespace _arp \
-            _arping _asciidoctor _asciinema _at _attr \
-            _augeas _avahi _awk _base64 _basename \
-            _bash _baudrates _baz _beep _bibtex \
-            _bind_addresses _bison _bittorrent _bogofilter _bpf_filters \
-            _bpython _bzip2 _bzr _cabal _cal \
-            _calendar _canonical_paths _cat _ccal _cdcd \
-            _cdrdao _cdrecord _chkconfig _chmod _chown \
+            _mondo _namei _networkmanager _nsenter _opkg \
+            _perf _pidof _qdbus _schedtool _selinux \
+            _selinux_contexts _selinux_roles _selinux_types _selinux_users _setpriv \
+            _setsid _slabtop _ss _sshfs _strace \
+            _sysstat _tload _tpb _tracepath _tune2fs \
+            _uml _unshare _valgrind _vserver _wakeup_capable_devices \
+            _wipefs _wpa_cli _7zip _a2ps _aap \
+            _abcde _absolute_command_paths _ack _adb _age \
+            _ansible _ant _antiword _apachectl _apm \
+            _arch_archives _arch_namespace _arp _arping _asciidoctor \
+            _asciinema _at _attr _augeas _avahi \
+            _awk _base64 _basename _bash _baudrates \
+            _baz _beep _bibtex _bind_addresses _bison \
+            _bittorrent _bogofilter _bpf_filters _bpython _bzip2 \
+            _bzr _cabal _cacaclock _cal _calendar \
+            _canonical_paths _cat _ccal _cdcd _cdrdao \
+            _cdrecord _chdman _chkconfig _chmod _chown \
             _chroot _chsh _cksum _clay _cmdambivalent \
-            _cmdstring _cmp _column _comm _composer \
-            _compress _configure _cowsay _cp _cpio \
-            _cplay _crontab _cscope _csplit _cssh \
-            _ctags _ctags_tags _curl _cut _cvs \
-            _darcs _date _date_formats _dates _dbus \
-            _dconf _dd _devtodo _df _dhclient \
-            _dict _dict_words _diff _diff3 _diff_options \
-            _diffstat _dig _directories _dir_list _django \
-            _dmesg _dmidecode _dns_types _doas _domains \
-            _dos2unix _drill _dropbox _dsh _dtruss \
-            _du _dvi _ecasound _ed _elfdump \
-            _elinks _email_addresses _enscript _entr _env \
-            _espeak _etags _fakeroot _feh _fetchmail \
-            _ffmpeg _figlet _file_modes _files _file_systems \
-            _find _find_net_interfaces _finger _flac _flex \
-            _fmt _fold _fortune _fsh _fuser \
-            _gcc _gcore _gdb _gem _genisoimage \
-            _getconf _getent _getfacl _getmail _getopt \
-            _ghostscript _git _global _global_tags _gnu_generic \
-            _gnupod _gnutls _go _gpg _gphoto2 \
-            _gprof _gradle _graphicsmagick _grep _groff \
-            _groups _growisofs _gsettings _guilt _gzip \
-            _have_glob_qual _head _hexdump _host _hostname \
-            _hosts _iconv _id _ifconfig _iftop \
-            _imagemagick _initctl _init_d _install _iostat \
-            _ip _ipsec _irssi _ispell _java \
-            _java_class _joe _join _jq _killall \
-            _knock _kvno _last _ldconfig _ldd \
-            _ld_debug _less _lha _libvirt _links \
-            _list_files _lldb _ln _loadkeys _locale \
-            _localedef _locales _locate _logger _look \
-            _lp _ls _lsof _lua _luarocks \
-            _lynx _lz4 _lzop _mail _mailboxes \
-            _make _man _md5sum _mencal _mh \
-            _mime_types _mkdir _mkfifo _mknod _mktemp \
-            _module _monotone _moosic _mosh _mount \
-            _mpc _mt _mtools _mtr _mutt \
-            _mv _my_accounts _myrepos _mysqldiff _mysql_utils \
-            _ncftp _netcat _net_interfaces _netstat _newsgroups \
-            _nginx _ngrep _nice _nkf _nl \
-            _nm _nmap _npm _nslookup _numfmt \
-            _objdump _object_files _od _openstack _opustools \
-            _other_accounts _pack _pandoc _paste _patch \
-            _patchutils _path_commands _path_files _pax _pbm \
-            _pdf _perforce _perl _perl_basepods _perldoc \
-            _perl_modules _pgids _pgrep _php _picocom \
-            _pids _pine _ping _pip _pkgadd \
-            _pkg-config _pkginfo _pkg_instance _pkgrm _pon \
+            _cmdstring _cmp _col _column _comm \
+            _composer _compress _configure _cowsay _cp \
+            _cpio _cplay _crontab _cscope _csplit \
+            _cssh _ctags _ctags_tags _curl _cut \
+            _cvs _darcs _date _date_formats _dates \
+            _dbus _dconf _dd _devtodo _df \
+            _dhclient _dict _dict_words _diff _diff3 \
+            _diff_options _diffstat _dig _directories _dir_list \
+            _django _dmesg _dmidecode _dns_types _doas \
+            _domains _dos2unix _drill _dropbox _dsh \
+            _dtruss _du _dvi _ecasound _echo \
+            _ed _elfdump _elinks _email_addresses _enscript \
+            _entr _env _espeak _etags _fakeroot \
+            _feh _fetchmail _ffmpeg _figlet _file_modes \
+            _files _file_systems _find _find_net_interfaces _finger \
+            _fish _flac _flex _fmt _fold \
+            _fortune _fsh _fuser _gcc _gcore \
+            _gdb _gem _genisoimage _getconf _getent \
+            _getfacl _getmail _getopt _ghostscript _git \
+            _global _global_tags _gnu_generic _gnupod _gnutls \
+            _go _gpg _gphoto2 _gprof _gradle \
+            _graphicsmagick _grep _groff _groups _growisofs \
+            _gsettings _guilt _gzip _hardlink _have_glob_qual \
+            _head _hexdump _host _hostname _hosts \
+            _iconv _id _ifconfig _iftop _imagemagick \
+            _initctl _init_d _install _iostat _ip \
+            _ipsec _irssi _ispell _java _java_class \
+            _joe _join _jq _killall _knock \
+            _kvno _last _ldap_attributes _ldap_filters _ldconfig \
+            _ldd _ld_debug _less _lha _libvirt \
+            _links _list_files _lldb _ln _loadkeys \
+            _locale _localedef _locales _locate _logger \
+            _look _lp _ls _lsof _lua \
+            _luarocks _lynx _lz4 _lzop _mail \
+            _mailboxes _make _man _md5sum _mencal \
+            _mh _mime_types _mkdir _mkfifo _mknod \
+            _mktemp _module _monotone _moosic _mosh \
+            _mount _mpc _mt _mtools _mtr \
+            _mutt _mv _my_accounts _myrepos _mysqldiff \
+            _mysql_utils _nano _ncftp _netcat _net_interfaces \
+            _netstat _newsgroups _nginx _ngrep _nice \
+            _nkf _nl _nm _nmap _npm \
+            _nslookup _numfmt _objdump _object_files _od \
+            _openldap _openstack _opustools _other_accounts _pack \
+            _pandoc _paste _patch _patchutils _path_commands \
+            _path_files _pax _pbm _pdf _perforce \
+            _perl _perl_basepods _perlbrew _perldoc _perl_modules \
+            _pgids _pgrep _php _picocom _pids \
+            _pine _ping _pip _pkgadd _pkg-config \
+            _pkginfo _pkg_instance _pkgrm _pmap _pon \
             _ports _postfix _postgresql _postscript _pr \
             _printenv _printers _process_names _prove _ps \
             _pspdf _psutils _ptx _pump _pv \
-            _pwgen _pydoc _python _python_modules _qemu \
-            _quilt _rake _ranlib _rar _rclone \
-            _rcs _readelf _readlink _remote_files _renice \
-            _ri _rlogin _rm _rmdir _route \
-            _rrdtool _rsync _rubber _ruby _runit \
-            _samba _sccs _scons _screen _script \
-            _seafile _sed _seq _service _services \
-            _setfacl _sh _shasum _showmount _shred \
-            _shuf _shutdown _signals _sisu _slrn \
-            _smartmontools _socket _sort _spamassassin _split \
-            _sqlite _sqsh _ssh _ssh_hosts _stat \
-            _stdbuf _stgit _stow _strings _strip \
-            _stty _su _subversion _sudo _surfraw \
-            _swaks _swanctl _swift _sys_calls _sysctl \
-            _tac _tail _tar _tar_archive _tardy \
-            _tcpdump _tcptraceroute _tee _telnet _terminals \
-            _tex _texi _texinfo _tidy _tiff \
-            _tilde_files _timeout _time_zone _tin _tla \
-            _tmux _todo.sh _toilet _top _topgit \
-            _totd _touch _tput _tr _transmission \
-            _tree _truncate _truss _tty _ttys \
-            _twidge _twisted _umountable _unace _uname \
-            _unexpand _uniq _unison _units _uptime \
-            _urls _user_admin _user_at_host _users _users_on \
-            _vi _vim _visudo _vmstat _vorbis \
-            _vpnc _w _w3m _watch _wc \
-            _webbrowser _wget _whereis _who _whois \
-            _wiggle _xargs _xmlsoft _xmlstarlet _xmms2 \
-            _xxd _xz _yafc _yodl _yp \
-            _zcat _zdump _zfs _zfs_dataset _zfs_pool \
-            _zip _zsh _acroread _code _dcop \
+            _pwgen _pydoc _python _python_module-http.server _python_module-json.tool \
+            _python_modules _python_module-venv _qemu _quilt _rake \
+            _ranlib _rar _rclone _rcs _readelf \
+            _readlink _remote_files _renice _ri _rlogin \
+            _rm _rmdir _route _rrdtool _rsync \
+            _rubber _ruby _runit _samba _sccs \
+            _scons _screen _script _seafile _sed \
+            _seq _service _services _setfacl _sh \
+            _shasum _showmount _shred _shuf _shutdown \
+            _signals _sisu _slrn _smartmontools _socket \
+            _sort _spamassassin _split _sqlite _sqsh \
+            _ssh _ssh_hosts _stat _stdbuf _stow \
+            _strings _strip _stty _su _subversion \
+            _sudo _surfraw _swaks _swanctl _swift \
+            _sys_calls _sysctl _tac _tail _tar \
+            _tar_archive _tardy _tcpdump _tcptraceroute _tee \
+            _telnet _terminals _tex _texi _texinfo \
+            _tidy _tiff _tilde_files _timeout _time_zone \
+            _tin _tla _tmux _todo.sh _toilet \
+            _top _topgit _totd _touch _tput \
+            _tr _transmission _trash _tree _truncate \
+            _truss _tty _ttys _twidge _twisted \
+            _umountable _unace _uname _unexpand _uniq \
+            _unison _units _uptime _urls _user_admin \
+            _user_at_host _users _users_on _vi _vim \
+            _visudo _vmstat _vorbis _vpnc _w \
+            _w3m _watch _wc _webbrowser _wget \
+            _whereis _who _whois _wiggle _xargs \
+            _xfconf-query _xmlsoft _xmlstarlet _xmms2 _xxd \
+            _xz _yafc _yodl _yp _zcat \
+            _zdump _zfs _zfs_dataset _zfs_pool _zip \
+            _zsh _zstd _acroread _code _dcop \
             _eog _evince _geany _gnome-gv _gqview \
             _gv _kdeconnect _kfmclient _matlab _mozilla \
             _mplayer _mupdf _nautilus _nedit _netscape \
-            _okular _pdftk _qiv _rdesktop _setxkbmap \
-            _sublimetext _urxvt _vnc _x_arguments _xauth \
-            _xautolock _x_borderwidth _xclip _x_color _x_colormapid \
-            _x_cursor _x_display _xdvi _x_extension _xfig \
-            _x_font _xft_fonts _x_geometry _xinput _x_keysym \
-            _xloadimage _x_locale _x_modifier _xmodmap _x_name \
-            _xournal _xpdf _xrandr _x_resource _xscreensaver \
-            _x_selection_timeout _xset _xt_arguments _xterm _x_title \
-            _xt_session_id _x_utils _xv _x_visual _x_window \
-            _xwit _zeal _add-zle-hook-widget _add-zsh-hook _alias \
-            _aliases __arguments _arrays _assign _autocd \
-            _bindkey _brace_parameter _builtin _cd _command \
-            _command_names _compadd _compdef _completers _condition \
-            _default _delimiters _directory_stack _dirs _disable \
-            _dynamic_directory_name _echotc _echoti _emulate _enable \
-            _equal _exec _fc _file_descriptors _first \
-            _functions _globflags _globqual_delims _globquals _hash \
-            _history_modifiers _in_vared _jobs _jobs_bg _jobs_builtin \
-            _jobs_fg _kill _limit _limits _math \
-            _math_params _mere _module_math_func _options _options_set \
-            _options_unset _parameter _parameters _precommand _print \
-            _prompt _ps1234 _read _redirect _run-help \
-            _sched _set _setopt _source _strftime \
-            _subscript _suffix_alias_files _tcpsys _tilde _trap \
-            _ttyctl _typeset _ulimit _unhash _user_math_func \
-            _value _vared _vars _vcs_info _vcs_info_hooks \
-            _wait _which _widgets _zargs _zattr \
-            _zcalc _zcalc_line _zcompile _zed _zftp \
-            _zle _zmodload _zmv _zparseopts _zpty \
-            _zsh-mime-handler _zsocket _zstyle _ztodo
+            _okular _papers _pdftk _qiv _rdesktop \
+            _setxkbmap _sioyek _sublimetext _urxvt _vnc \
+            _x_arguments _xauth _xautolock _x_borderwidth _xclip \
+            _x_color _x_colormapid _x_cursor _x_display _xdvi \
+            _x_extension _xfig _x_font _xft_fonts _x_geometry \
+            _xinput _x_keysym _xloadimage _x_locale _x_modifier \
+            _xmodmap _x_name _xournal _xpdf _xrandr \
+            _x_resource _xscreensaver _x_selection_timeout _xset _xt_arguments \
+            _xterm _x_title _xt_session_id _x_utils _xv \
+            _x_visual _x_window _xwit _zeal _add-zle-hook-widget \
+            _add-zsh-hook _alias _aliases __arguments _arrays \
+            _assign _autocd _bindkey _brace_parameter _builtin \
+            _cd _command _command_names _compadd _compdef \
+            _compinit _completers _condition _default _delimiters \
+            _directory_stack _dirs _disable _dynamic_directory_name _echotc \
+            _echoti _emulate _enable _equal _exec \
+            _fc _file_descriptors _first _functions _globflags \
+            _globqual_delims _globquals _hash _history_modifiers _in_vared \
+            _jobs _jobs_bg _jobs_builtin _jobs_fg _kill \
+            _limit _limits _math _math_params _mere \
+            _module_math_func _options _options_set _options_unset _parameter \
+            _parameters _precommand _print _prompt _ps1234 \
+            _read _redirect _run-help _sched _set \
+            _setopt _source _strftime _subscript _suffix_alias_files \
+            _tcpsys _tilde _trap _ttyctl _typeset \
+            _ulimit _unhash _user_math_func _value _vared \
+            _vars _vcs_info _vcs_info_hooks _wait _which \
+            _widgets _zargs _zattr _zcalc _zcalc_line \
+            _zcompile _zed _zftp _zle _zmodload \
+            _zmv _zparseopts _zpty _zsh-mime-handler _zsocket \
+            _zstyle _ztodo
 autoload -Uz +X _call_program
 
 typeset -gUa _comp_assocs

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Exec=/bin/zsh -c "sleep 7 && /home/jordan/github_repos/Random-Scripts/list_backup_directory.sh"
+Icon=application-x-shellscript
+Name=list_backup_directory.sh
+Type=Application
+X-KDE-AutostartScript=true

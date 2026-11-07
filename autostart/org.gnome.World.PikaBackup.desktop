@@ -1,0 +1,14 @@
+[Desktop Entry]
+Categories=Utility;Archiving;GTK;GNOME
+Comment=Keep your data safe
+DBusActivatable=true
+Exec=/bin/zsh -c "sleep 15 && pika-backup"
+GenericName=Backups
+Icon=org.gnome.World.PikaBackup
+Keywords=archive;back-up;borg;
+Name=Pika Backup
+StartupNotify=true
+Type=Application
+Version=1.0
+X-GNOME-UsesNotifications=true
+X-Purism-FormFactor=Workstation;Mobile;

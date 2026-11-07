@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Terminal=false
+Type=Application
+Name=Jordan W's Global Kanban - Jira
+Exec=/bin/zsh -c "sleep 14 && /opt/brave-bin/brave --profile-directory=Default --app-id=ekepocedlaepmobdkcjaogggehkpjpna"
+Icon=brave-ekepocedlaepmobdkcjaogggehkpjpna-Default
+StartupWMClass=crx_ekepocedlaepmobdkcjaogggehkpjpna

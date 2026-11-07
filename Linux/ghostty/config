@@ -439,12 +439,11 @@ freetype-load-flags = hinting,force-autohint,monochrome,autohint
 # 
 #   - macOS: titlebar tabs style is not updated when switching themes.
 # 
-# theme = Builtin Dark
 theme = Argonaut
 
 # Background color for the window.
 # Specified as either hex (`#RRGGBB` or `RRGGBB`) or a named X11 color.
-# background = #282c34
+background = #000000
 
 # Foreground color for the window.
 # Specified as either hex (`#RRGGBB` or `RRGGBB`) or a named X11 color.
@@ -1288,23 +1287,23 @@ working-directory =
 ## Clear all keybindings
 keybind=clear
 keybind = alt+shift+ctrl+b=write_screen_file:open
-keybind = super+a=select_all
-keybind = super+c=copy_to_clipboard
-keybind = super+o=new_tab
-keybind = super+v=paste_from_clipboard
-keybind = super+,=reload_config
-keybind = super+e=next_tab
-keybind = super+n=previous_tab
-keybind = super+j=jump_to_prompt:-1
-keybind = super+k=jump_to_prompt:1
-keybind = super+up=scroll_page_up
-keybind = super+down=scroll_page_down
-keybind = super+one=goto_tab:1
-keybind = super+two=goto_tab:2
-keybind = super+three=goto_tab:3
-keybind = super+four=goto_tab:4
-keybind = super+five=goto_tab:5
-keybind = super+.=open_config
+keybind = ctrl+shift+a=select_all
+keybind = ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+shift+o=new_tab
+keybind = ctrl+shift+v=paste_from_clipboard
+keybind = ctrl+shift+,=reload_config
+keybind = ctrl+shift+e=next_tab
+keybind = ctrl+shift+n=previous_tab
+keybind = ctrl+shift+j=jump_to_prompt:-1
+keybind = ctrl+shift+k=jump_to_prompt:1
+keybind = ctrl+shift+up=scroll_page_up
+keybind = ctrl+shift+down=scroll_page_down
+keybind = ctrl+shift+1=goto_tab:1
+keybind = ctrl+shift+2=goto_tab:2
+keybind = ctrl+shift+3=goto_tab:3
+keybind = ctrl+shift+4=goto_tab:4
+keybind = ctrl+shift+5=goto_tab:5
+keybind = ctrl+shift+.=open_config
 
 # Horizontal window padding. This applies padding between the terminal cells
 # and the left and right window borders. The value is in points, meaning that

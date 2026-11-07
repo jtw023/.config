@@ -219,6 +219,8 @@ ls.add_snippets(nil, {
         })),
         snippet("grant", fmt([[
             GRANT SELECT ON {} TO GROUP viz;
+            GRANT SELECT ON {} TO GROUP select_only;
+            GRANT SELECT ON {} TO GROUP claude_mcp_group;
             GRANT SELECT ON {} TO GROUP users;
             GRANT SELECT ON {} TO GROUP etl;
             GRANT INSERT ON {} TO GROUP etl;
