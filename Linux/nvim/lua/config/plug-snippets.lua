@@ -231,6 +231,8 @@ ls.add_snippets(nil, {
             rep(1),
             rep(1),
             rep(1),
+            rep(1),
+            rep(1),
         })),
         snippet("insert", fmt([[
             INSERT INTO {}_bk (SELECT * FROM {})
