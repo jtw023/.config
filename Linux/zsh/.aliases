@@ -43,19 +43,20 @@ alias statsexpress='sudo systemctl status expressvpn-service'
 
 # Update System
 updatesystem() {
-    print -P "%F{cyan}=== 1. Updating Keyrings ===%f"
-    sudo pacman --needed --noconfirm -Sy archlinux-keyring endeavouros-keyring || return 1
-
-    print -P "%F{cyan}=== 2. Refreshing and Ranking Mirrors ===%f"
+    print -P "%F{cyan}=== 1. Refreshing and Ranking Mirrors ===%f"
     sudo reflector --verbose --protocol https --sort rate --latest 20 --download-timeout 5 --threads 5 --fastest 10 --save /etc/pacman.d/mirrorlist || return 1
     sudo eos-rankmirrors || return 1
+
+    print -P "%F{cyan}=== 2. Updating Keyrings ===%f"
+    sudo pacman --needed --noconfirm -Sy archlinux-keyring endeavouros-keyring || return 1
 
     print -P "%F{cyan}=== 3. Running Full System & AUR Upgrade ===%f"
     paru -Syu --noconfirm || return 1
 
-    print -P "%F{cyan}=== 4. Saving Installed Package List ===%f"
+    print -P "%F{cyan}=== 4. Saving Installed Package Lists ===%f"
     mkdir -p ~/installed_packages
-    pacman -Qqe > ~/installed_packages/pkglist.txt
+    pacman -Qqen > ~/installed_packages/pkglist-pacman.txt
+    pacman -Qqem > ~/installed_packages/pkglist-paru.txt
 
     print -P "%F{cyan}=== System Update Complete! ===%f"
 }
