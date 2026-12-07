@@ -98,3 +98,4 @@ Linux/nvim/autoload/plugged/
 !Linux/hypr/hypridle.conf
 !Linux/hypr/hyprlock.conf
 !Linux/hypr/hyprpaper.conf
+!Linux/hypr/lock.sh
