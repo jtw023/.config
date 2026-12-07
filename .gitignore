@@ -91,3 +91,7 @@ Linux/nvim/autoload/plugged/
 # Whitelist ZSH
 !Linux/zsh/
 !Linux/zsh/**
+
+# Whitelist Hyprland
+!Linux/hypr/
+!Linux/hypr/hyprland.lua
