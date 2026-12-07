@@ -95,3 +95,6 @@ Linux/nvim/autoload/plugged/
 # Whitelist Hyprland
 !Linux/hypr/
 !Linux/hypr/hyprland.lua
+!Linux/hypr/hypridle.conf
+!Linux/hypr/hyprlock.conf
+!Linux/hypr/hyprpaper.conf
