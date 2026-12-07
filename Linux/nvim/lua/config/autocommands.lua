@@ -16,20 +16,34 @@ vim.api.nvim_create_autocmd("BufEnter", {
     group = CodeCompanion,
     desc = "Open Claude diffs in a new tab"
 })
-vim.api.nvim_create_autocmd("User", {
-    pattern = "CodeCompanionRequestStarted",
-    callback = function()
-        _G.codecompanion_status = "⏳ LLM: Thinking..."
+local claude_labels = {
+    thinking = "⏳ LLM: Thinking...",
+    waiting = "❓ LLM: Needs Input",
+    review = "📝 LLM: Review Diff",
+    ready = "✔️ LLM: Ready",
+    started = "✔️ LLM: Ready",
+    idle = "💤 LLM: Not Started",
+}
+
+--- Set the lualine LLM status; called by Claude Code hooks via --remote-expr.
+---
+--- Args:
+---     state: Key of claude_labels ("thinking", "waiting", "review", "ready",
+---         "started", "idle").
+---
+--- Returns:
+---     An empty string, so --remote-expr prints nothing.
+function _G.ClaudeStatus(state)
+    vim.schedule(function()
+        _G.codecompanion_status = claude_labels[state] or state
         pcall(vim.cmd, "redrawstatus")
-    end,
-    group = CodeCompanion
-})
+    end)
+    return ""
+end
+
 vim.api.nvim_create_autocmd("User", {
-    pattern = "CodeCompanionRequestFinished",
-    callback = function()
-        _G.codecompanion_status = "✔️ LLM: Ready"
-        pcall(vim.cmd, "redrawstatus")
-    end,
+    pattern = "ClaudeCodeDiffOpened",
+    callback = function() _G.ClaudeStatus("review") end,
     group = CodeCompanion
 })
 vim.api.nvim_create_autocmd({"BufWritePost"}, {
