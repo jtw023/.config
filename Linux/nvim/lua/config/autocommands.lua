@@ -25,18 +25,45 @@ local claude_labels = {
     idle = "💤 LLM: Not Started",
 }
 
---- Set the lualine LLM status; called by Claude Code hooks via --remote-expr.
+--- Set the lualine LLM status and the terminal title.
+---
+--- Called by Claude Code hooks via --remote-expr. The terminal title is set to
+--- g:claude_label, else the session's AI title from the transcript, else the
+--- basename of Neovim's working directory, plus Neovim's PID. "idle" restores
+--- the default title.
 ---
 --- Args:
 ---     state: Key of claude_labels ("thinking", "waiting", "review", "ready",
 ---         "started", "idle").
+---     transcript: Optional path to the session transcript, from the hook's
+---         transcript_path field. Used to read the latest aiTitle.
 ---
 --- Returns:
 ---     An empty string, so --remote-expr prints nothing.
-function _G.ClaudeStatus(state)
+function _G.ClaudeStatus(state, transcript)
     vim.schedule(function()
         _G.codecompanion_status = claude_labels[state] or state
         pcall(vim.cmd, "redrawstatus")
+        if transcript and transcript ~= "" then
+            local out = vim.fn.systemlist({
+                "grep", "-o", '"aiTitle":"[^"]*"', transcript,
+            })
+            if vim.v.shell_error == 0 and #out > 0 then
+                vim.g.claude_title = out[#out]:match('"aiTitle":"(.*)"$')
+            end
+        end
+        if state == "idle" then
+            vim.g.claude_title = nil
+        end
+        local name = vim.g.claude_label or vim.g.claude_title
+            or vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
+        local title = name .. " · " .. vim.fn.getpid()
+        if state == "idle" then
+            vim.o.titlestring = ""
+        else
+            vim.o.title = true
+            vim.o.titlestring = (title:gsub("%%", "%%%%"))
+        end
     end)
     return ""
 end
