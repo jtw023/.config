@@ -60,6 +60,7 @@ MacOS/nvim/autoload/plugged/
 # Whitelist Ghostyy
 !Linux/ghostty/
 !Linux/ghostty/config
+!Linux/ghostty/tabs.css
 
 # Whitelist LosslessCut
 !Linux/LosslessCut/
