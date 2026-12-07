@@ -1,7 +1,7 @@
 {
     "name": "Untitled",
     "DesktopAudioDevice1": {
-        "prev_ver": 537001986,
+        "prev_ver": 553648131,
         "name": "Desktop Audio",
         "uuid": "e73b493f-81a7-4596-8a26-d36ee8c98d3b",
         "id": "pulse_output_capture",
@@ -23,16 +23,19 @@
         "hotkeys": {
             "libobs.mute": [],
             "libobs.unmute": [],
+            "libobs.monitor-on": [],
+            "libobs.monitor-off": [],
             "libobs.push-to-mute": [],
             "libobs.push-to-talk": []
         },
         "deinterlace_mode": 0,
         "deinterlace_field_order": 0,
         "monitoring_type": 0,
+        "monitoring_enabled": false,
         "private_settings": {}
     },
     "AuxAudioDevice1": {
-        "prev_ver": 537001986,
+        "prev_ver": 553648131,
         "name": "Mic/Aux",
         "uuid": "cf3cbec1-12dd-48e6-8ed0-66ae7484337c",
         "id": "pulse_input_capture",
@@ -54,17 +57,20 @@
         "hotkeys": {
             "libobs.mute": [],
             "libobs.unmute": [],
+            "libobs.monitor-on": [],
+            "libobs.monitor-off": [],
             "libobs.push-to-mute": [],
             "libobs.push-to-talk": []
         },
         "deinterlace_mode": 0,
         "deinterlace_field_order": 0,
         "monitoring_type": 0,
+        "monitoring_enabled": false,
         "private_settings": {}
     },
     "sources": [
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Audio Output Capture (PulseAudio)",
             "uuid": "7e689201-7d8a-4087-997a-872f705e89b6",
             "id": "pulse_output_capture",
@@ -86,16 +92,19 @@
             "hotkeys": {
                 "libobs.mute": [],
                 "libobs.unmute": [],
+                "libobs.monitor-on": [],
+                "libobs.monitor-off": [],
                 "libobs.push-to-mute": [],
                 "libobs.push-to-talk": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Screenshare",
             "uuid": "3525e189-682d-4226-8e3f-736f5f2ec249",
             "id": "pipewire-desktop-capture-source",
@@ -118,10 +127,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Video Capture Device (V4L2)",
             "uuid": "4b33dffe-9108-40cd-915a-584383df4865",
             "id": "v4l2_input",
@@ -157,10 +167,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Screen Capture (PipeWire)",
             "uuid": "8051f54f-afa6-4f31-a74a-374745f8f82c",
             "id": "pipewire-screen-capture-source",
@@ -184,10 +195,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {},
             "filters": [
                 {
-                    "prev_ver": 537001986,
+                    "prev_ver": 553648131,
                     "name": "Crop/Pad",
                     "uuid": "5ccb7baa-bbd2-43ca-8272-d926cf6ccd02",
                     "id": "crop_filter",
@@ -216,10 +228,11 @@
                     "deinterlace_mode": 0,
                     "deinterlace_field_order": 0,
                     "monitoring_type": 0,
+                    "monitoring_enabled": false,
                     "private_settings": {}
                 },
                 {
-                    "prev_ver": 537001986,
+                    "prev_ver": 553648131,
                     "name": "Black Match",
                     "uuid": "64683e88-7389-49bb-8bca-ee7d19633743",
                     "id": "color_key_filter",
@@ -243,12 +256,13 @@
                     "deinterlace_mode": 0,
                     "deinterlace_field_order": 0,
                     "monitoring_type": 0,
+                    "monitoring_enabled": false,
                     "private_settings": {}
                 }
             ]
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Lewitt Mic",
             "uuid": "e7910fd0-813d-4e09-bd7f-b90054dbe79a",
             "id": "pulse_input_capture",
@@ -270,16 +284,19 @@
             "hotkeys": {
                 "libobs.mute": [],
                 "libobs.unmute": [],
+                "libobs.monitor-on": [],
+                "libobs.monitor-off": [],
                 "libobs.push-to-mute": [],
                 "libobs.push-to-talk": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 2,
+            "monitoring_enabled": true,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Record",
             "uuid": "a6a5a9fe-27cd-47a4-8520-113dcdc7993e",
             "id": "scene",
@@ -478,11 +495,12 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e",
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Captions",
             "uuid": "637086fe-d729-4f20-98e6-0f0a70a7d72c",
             "id": "scene",
@@ -567,13 +585,14 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e",
             "private_settings": {
                 "show_in_multiview": false
             }
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Facecam",
             "uuid": "d70ec5e0-0cc1-4090-a0c2-35a3e4d0fc39",
             "id": "scene",
@@ -593,7 +612,7 @@
                             "y": 340.0
                         },
                         "align": 5,
-                        "bounds_type": 0,
+                        "bounds_type": 2,
                         "bounds_align": 0,
                         "bounds_crop": false,
                         "crop_left": 0,
@@ -603,28 +622,28 @@
                         "id": 6,
                         "group_item_backup": false,
                         "pos": {
-                            "x": -721.0,
+                            "x": 320.0,
                             "y": 0.0
                         },
                         "pos_rel": {
-                            "x": -3.7058823108673096,
+                            "x": -1.7777777910232544,
                             "y": -1.0
                         },
                         "scale": {
-                            "x": 3.1764705181121826,
-                            "y": 3.1764705181121826
+                            "x": 0.9999999403953552,
+                            "y": 0.9999999403953552
                         },
                         "scale_rel": {
-                            "x": 1.0,
-                            "y": 1.0
+                            "x": 0.31481480598449707,
+                            "y": 0.31481480598449707
                         },
                         "bounds": {
-                            "x": 0.0,
-                            "y": 0.0
+                            "x": 1920.0,
+                            "y": 1080.0
                         },
                         "bounds_rel": {
-                            "x": 0.0,
-                            "y": 0.0
+                            "x": 3.555555582046509,
+                            "y": 2.0
                         },
                         "scale_filter": "disable",
                         "blend_method": "default",
@@ -658,6 +677,7 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e",
             "private_settings": {}
         }
@@ -710,8 +730,7 @@
     "scaling_off_x": 0.0,
     "scaling_off_y": 0.0,
     "virtual-camera": {
-        "type2": 1,
-        "scene": "Facecam"
+        "type2": 3
     },
     "modules": {
         "scripts-tool": [],
