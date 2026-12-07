@@ -91,6 +91,7 @@ Linux/nvim/autoload/plugged/
 # Whitelist ZSH
 !Linux/zsh/
 !Linux/zsh/**
+Linux/zsh/.zcompdump*
 
 # Whitelist Hyprland
 !Linux/hypr/
