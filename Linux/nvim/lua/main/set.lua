@@ -17,7 +17,7 @@ o.termguicolors = true
 o.guicursor='n-v-c:block-Cursor/lCursor,i-ci-ve:ver25-Cursor2/lCursor2,r-cr:hor20,o:hor50'
 o.syntax = 'on'
 o.encoding = 'utf-8'
-vim.cmd([[ colorscheme vn-night ]])
+vim.cmd([[ colorscheme eldritch ]])
 
 -- cursorline information
 o.cursorline = true

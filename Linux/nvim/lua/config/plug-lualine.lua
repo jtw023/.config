@@ -28,7 +28,6 @@ ll.setup({
     options = {
         component_separators = { left = '', right = '' },
         section_separators = { left = '', right = '' },
-        theme = 'vn-night'
     },
     sections = {
         lualine_a = {'mode'},

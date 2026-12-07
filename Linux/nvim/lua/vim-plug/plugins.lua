@@ -56,7 +56,7 @@ Plug 'm4xshen/autoclose.nvim'
 -- Null-ls(format)
 -- Plug 'jose-elias-alvarez/null-ls.nvim'
 -- Colorschemes
-Plug 'nxvu699134/vn-night.nvim'
+Plug 'eldritch-theme/eldritch.nvim'
 -- Vim dadbod
 Plug 'tpope/vim-dadbod'
 Plug 'kristijanhusak/vim-dadbod-ui'
