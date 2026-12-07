@@ -70,6 +70,7 @@ MacOS/nvim/autoload/plugged/
 !Linux/nvim/
 !Linux/nvim/**
 Linux/nvim/autoload/plugged/
+Linux/nvim/autoload/plug.vim.old
 
 # Whitelist OBS
 !Linux/obs-studio/
