@@ -25,12 +25,19 @@ local claude_labels = {
     idle = "💤 LLM: Not Started",
 }
 
---- Set the lualine LLM status and the terminal title.
+local claude_notify = { waiting = true, review = true, ready = true }
+
+--- Set the lualine LLM status and send a desktop notification for some states.
 ---
---- Called by Claude Code hooks via --remote-expr. The terminal title is set to
---- g:claude_label, else the session's AI title from the transcript, else the
---- basename of Neovim's working directory, plus Neovim's PID. "idle" restores
---- the default title.
+--- Called by Claude Code hooks via --remote-expr. States listed in
+--- claude_notify also send a Ghostty desktop notification (OSC 777), titled
+--- "Claude Code: " plus g:claude_label, else the session's AI title from the
+--- transcript, else the basename of Neovim's working directory. Clicking it
+--- focuses this Neovim's Ghostty tab; swaync's claude-critical rule keeps it
+--- on screen.
+--- The terminal title is set to that name plus Neovim's PID, and the
+--- notification is skipped when the active window shows that title, meaning
+--- this session's tab is already in view. "idle" restores the default title.
 ---
 --- Args:
 ---     state: Key of claude_labels ("thinking", "waiting", "review", "ready",
@@ -63,6 +70,15 @@ function _G.ClaudeStatus(state, transcript)
         else
             vim.o.title = true
             vim.o.titlestring = (title:gsub("%%", "%%%%"))
+        end
+        if claude_notify[state] then
+            local ok, win = pcall(vim.json.decode,
+                vim.fn.system({ "hyprctl", "activewindow", "-j" }))
+            if not (ok and type(win) == "table" and win.title == title) then
+                local summary = ("Claude Code: " .. name):gsub("[;%c]", " ")
+                pcall(vim.api.nvim_ui_send, "\27]777;notify;" .. summary
+                    .. ";" .. claude_labels[state] .. "\7")
+            end
         end
     end)
     return ""
